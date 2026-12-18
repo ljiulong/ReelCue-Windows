@@ -1,19 +1,40 @@
 # ReelCue 桌面版 · Windows
 
-给视频配乐，保留对白，随时对比不同版本。这里提供 Windows 客户端的安装包、更新校验文件和使用说明。
+[下载 Windows x64 最新版](https://github.com/ljiulong/ReelCue-Windows/releases/latest)　·　[所有版本与校验文件](https://github.com/ljiulong/ReelCue-Windows/releases)
 
-## 安装
+这里发布 ReelCue 定制客户端的 Windows 安装包、更新清单和使用说明。适用于 Windows 10 / 11 x64。安装包约 12.3 MiB，程序使用系统 WebView2。首次用到某项功能时会按需联网获取缺少的组件。
 
-1. 在 [最新正式版](https://github.com/ljiulong/ReelCue-Windows/releases/latest) 下载文件名以 `ReelCue-Setup-` 开头、以 `-win-x64.exe` 结尾的安装包。
-2. 双击安装。适用于 Windows 10 或 Windows 11 的 64 位电脑，建议安装最新系统补丁和 NVIDIA 显卡驱动。没有可用的硬件加速时自动使用 CPU。
-3. 启动后拖入视频，选择「开始配乐」。首次创作需要在助手设置中连接一个已安装、已登录的受支持助手，相关服务可能单独计费。应用不附带账号或订阅。
+## 开始使用
 
-安装包自带媒体处理和本地声音分析组件。项目存放在你保存的位置。卸载不会主动清除项目和个人设置。
+1. 下载最新正式版中名为 `ReelCue-Setup-版本号-win-x64.exe` 的文件，核对来源及校验值后双击安装。请先保存并退出正在运行的旧版。
+2. 打开 ReelCue，拖入视频。拖入两条时，默认第一条是主片，第二条是参考片，可以互换或改成拼接。
+3. 首次配乐时，选择已安装并登录的受支持助手，再点「开始配乐」试听。需要先确认方向时可以展开「先看方案」。助手服务可能另行计费，安装包不包含账号或订阅。
+
+检测到纯对白时，配乐会为对白让位。对白混有旧音乐时才尝试分离。没有声音时跳过对白处理，判断不准就保留原声。转写默认关闭。需要更换配乐时，上一版会保留供对比。
+
+## 首次使用和离线范围
+
+本机需要 .NET Framework 4.6.2 或更高版本。缺少 WebView2 时，应用会征得确认后从微软获取 Evergreen 引导程序。建议保持 Windows 补丁和 NVIDIA 驱动为最新可用版本。支持的任务可使用 NVIDIA 硬件编码和 DirectML，硬件加速不可用时回退到 CPU。
+
+下表按顺序估算首次下载量。多个功能共用组件，实际用量取决于已安装的工具和启用的功能。
+
+| 使用场景 | 预计新增下载量 |
+| --- | ---: |
+| 本机已有 FFmpeg 和 ffprobe | 0 MiB |
+| 本机缺少视频工具 | 约 35 MiB |
+| 首次画面分析 | 约 14 MiB |
+| 有声素材的原声判断，已备好画面分析 | 约 50 MiB |
+| 开始配乐，已备好原声判断 | 约 36 MiB |
+| 需要从旧配乐中分离对白 | 约 75 MiB |
+| 开启转写且检测到对白 | 约 134 MiB |
+| 使用变调或多轨音高分析 | 约 53 MiB |
+
+全部可选组件都启用时，累计下载约 398 MiB，另计系统 WebView2。上表按下载体积计算，解压后占用更多磁盘空间。组件来源包括 Gyan、PyPI 和 Hugging Face。下载时显示进度，可以取消或重试。已准备好的本地处理组件可离线复用。外部助手和在线素材仍可能需要网络。
+
+项目保存在你选择的位置。个人偏好与组件缓存位于 `%LOCALAPPDATA%\ReelCue\Data`，升级时保留。卸载程序不会主动清除项目或该数据目录。
 
 ## 更新与校验
 
-打开「设置 → 应用更新」检查新版本。应用会验证发布清单的数字签名以及安装包大小和 SHA-256。保存项目、等待当前任务完成后，选择「重启并安装」。公开下载无需登录 GitHub。
+已安装 2.4.0 时，打开「设置 → 应用更新」，下载新版并保存项目，等任务结束后选择「重启并安装」。更新无需登录 GitHub。应用校验更新清单的 Ed25519 签名、文件大小和 SHA-256，拒绝降级和损坏的安装包。
 
-如需手动校验，可在下载目录打开 PowerShell，运行 `Get-FileHash .\ReelCue-Setup-*-win-x64.exe -Algorithm SHA256`，与同一版本的 `SHA256SUMS.txt` 比对。首版安装包未使用 Microsoft Authenticode 证书签名，Windows 可能提示未知发布者。请核对来源和校验值，遇到异常请停止安装。
-
-[所有版本与更新说明](https://github.com/ljiulong/ReelCue-Windows/releases)
+手动下载后，可在下载目录用 PowerShell 运行 `Get-FileHash .\ReelCue-Setup-*-win-x64.exe -Algorithm SHA256`，对照同一版本的 `SHA256SUMS.txt`。安装包尚未使用 Microsoft Authenticode 证书签名，Windows 可能显示未知发布者。请核对来源和校验值，发现异常请停止安装。
